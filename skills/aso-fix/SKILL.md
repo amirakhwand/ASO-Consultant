@@ -6,7 +6,7 @@ argument-hint: "<repo path>"
 license: MIT
 metadata:
   author: claude-aso contributors
-  version: "1.0.0"
+  version: "1.1.0"
   category: marketing
 ---
 
@@ -22,9 +22,9 @@ Read `fix-recipes.md` and `policy-guardrails.md`.
 3. Plan the change list and show it to the user (files, what/why). Confirm unless the user already said to apply.
 4. Apply, in this order, each as a focused change:
    1. **Metadata files** — `metadata_apply.py --dry-run`, then apply (scaffold if missing).
-   2. **Review prompt** — remove gating, replace deprecated API, add success-moment policy + calls at 1-3 real success points, add "Rate us" (store link) + "Send feedback" entries if a settings screen exists.
+   2. **Review prompt** — remove gating, replace deprecated API (keep the `#available(iOS 16, *)` fallback when the deployment target is below 16; record successes in the success action, not on view appear), add success-moment policy + calls at 1-3 real success points, add "Rate us" (store link) + "Send feedback" entries if a settings screen exists.
    3. **Deep links** — entitlements/intent filters + `.well-known` files if the repo hosts the website; otherwise generate the files into `aso/well-known/` and tell the user where to host them.
-   4. **Website** — Smart App Banner meta, JSON-LD (real ratings only), store badges with campaign params.
+   4. **Website** — Smart App Banner meta, JSON-LD (real ratings only), store badges with campaign params. Check before and after with `web_check.py <url> --html-file <built page>`.
    5. **Android build** — R8/shrinkResources, targetSdk ≥ 36 (check compile issues), App Bundle.
    6. **Display name** — shorten if truncated (ask first: it is user-visible branding).
 5. Verify: run the project's build/lint/tests if available (`xcodebuild`, `./gradlew assembleDebug lint`, `flutter analyze`, `npm test`) — report results faithfully. Re-run `repo_scan.py` and `metadata_lint.py` to show before/after.

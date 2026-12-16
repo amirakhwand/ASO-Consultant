@@ -11,6 +11,12 @@ examples/listing.*.json, each with platform + locale). Only fields present
 in the proposal are written. Prints a unified diff of every change. Never
 uploads anything: pushing to App Store Connect / Play Console stays a human
 decision (`fastlane deliver` / `fastlane supply` / `eas metadata:push`).
+
+Keys starting with "_" (notes such as _verifier_status, _options) are never
+written. A locale that is not a valid App Store Connect / Play Console code
+(aso_common.IOS_LOCALES / PLAY_LOCALES, or fastlane's "default") blocks the
+apply unless --allow-any-locale is passed. "_role": "overflow" or "_kind"
+(event|cpp|promo-content) in a proposal is honored by the lint gate.
 """
 from __future__ import annotations
 
@@ -24,7 +30,7 @@ from typing import Dict, List
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from aso_common import (FASTLANE_ANDROID_FILES, FASTLANE_IOS_FILES, GPP_ANDROID_FILES, is_gpp_dir,  # noqa: E402
-                        normalize_listing)
+                        normalize_listing, valid_locale)
 import metadata_lint  # noqa: E402
 
 IOS_FIELD_TO_FILE = {v: k for k, v in FASTLANE_IOS_FILES.items()}
@@ -37,9 +43,20 @@ EAS_FIELDS = {"title": "title", "subtitle": "subtitle", "keywords": "keywords",
 
 
 def lint_ok(listing: Dict) -> List[Dict]:
-    args = SimpleNamespace(keywords=None, competitors=None, brand=listing.get("_brand"))
-    fn = metadata_lint.lint_ios if listing["platform"] == "ios" else metadata_lint.lint_android
-    return [f for f in fn(listing, args) if f["severity"] == "critical" and not f["id"].endswith(".missing")]
+    args = SimpleNamespace(keywords=None, competitors=None, brand=listing.get("_brand"),
+                           role=listing.get("_role"), locale=listing.get("locale"))
+    kind = listing.get("_kind") or "listing"
+    if kind != "listing":
+        findings = metadata_lint.lint_kind(listing, args, kind)
+    else:
+        fn = metadata_lint.lint_ios if listing["platform"] == "ios" else metadata_lint.lint_android
+        findings = fn(listing, args)
+    return [f for f in findings if f["severity"] == "critical" and not f["id"].endswith(".missing")]
+
+
+def strip_private(listing: Dict) -> Dict:
+    """Drop notes/metadata keys ('_verifier_status', '_options', ...) before writing."""
+    return {k: v for k, v in listing.items() if not str(k).startswith("_")}
 
 
 def diff(old: str, new: str, name: str) -> str:
@@ -122,9 +139,22 @@ def main(argv=None) -> int:
     ap.add_argument("--target", required=True)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true", help="write even if lint finds critical issues")
+    ap.add_argument("--allow-any-locale", action="store_true",
+                    help="write locales that are not known App Store / Play locale codes")
     a = ap.parse_args(argv)
     data = json.loads(Path(a.proposal).read_text(encoding="utf-8"))
-    listings = [normalize_listing(x) for x in (data if isinstance(data, list) else [data])]
+    items = data if isinstance(data, list) else data.get("listings", [data])
+    listings = [normalize_listing(x) for x in items]
+    bad_locales = {}
+    for l in listings:
+        loc = l.get("locale") or "en-US"
+        if not valid_locale(str(loc), l["platform"]):
+            bad_locales[f"{l['platform']}/{loc}"] = (
+                f"'{loc}' is not a valid {'App Store Connect' if l['platform'] == 'ios' else 'Play Console'} "
+                "locale code")
+    if bad_locales and not a.allow_any_locale:
+        print(json.dumps({"applied": False, "invalid_locales": bad_locales}, indent=2, ensure_ascii=False))
+        return 1
     blocked = {}
     for l in listings:
         crit = lint_ok(l)
@@ -133,6 +163,8 @@ def main(argv=None) -> int:
     if blocked and not a.force:
         print(json.dumps({"applied": False, "blocked_by_lint": blocked}, indent=2))
         return 1
+    ignored = sorted({k for l in listings for k in l if str(k).startswith("_")})
+    listings = [strip_private(l) for l in listings]
     target = Path(a.target)
     if target.suffix == ".json":
         changes = apply_eas(listings, target, a.dry_run)
@@ -142,7 +174,10 @@ def main(argv=None) -> int:
         changes = apply_fastlane(listings, target, a.dry_run)
     for c in changes:
         print(c)
-    print(json.dumps({"applied": not a.dry_run, "files_changed": len(changes)}, indent=2))
+    summary = {"applied": not a.dry_run, "files_changed": len(changes)}
+    if ignored:
+        summary["ignored_keys"] = ignored
+    print(json.dumps(summary, indent=2))
     return 0
 
 

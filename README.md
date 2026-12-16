@@ -3,7 +3,7 @@
 **Get your app seen, and get it chosen.** `claude-aso` is a Claude Code plugin that audits and optimizes iOS App Store and Google Play listings. Parallel specialist subagents each cover one part of ASO. A verifier checks every proposal against store policy. The plugin **fixes what it can directly in your repo** and gives **exact, prioritized steps** for everything that needs the App Store Connect or Play Console.
 
 - 13 skills and 11 specialist subagents
-- 8 standard-library Python tools (no API keys, no pip install)
+- 9 standard-library Python tools (no API keys, no pip install)
 - Research-backed references, current to December 2026, with every rule labeled *Official*, *Industry* or *Unverified*
 
 ```
@@ -76,7 +76,7 @@ git clone https://github.com/<your-github-user>/claude-aso.git
 ```bash
 cd claude-aso && ./install.sh
 ```
-Uninstall with `./uninstall.sh`. Requires Python 3.8+. Network access to `itunes.apple.com`, `apps.apple.com` and `play.google.com` is needed for live store data. Without it, the skill works from your repo files and console exports.
+Uninstall with `./uninstall.sh`. Requires Python 3.8+. Network access to `itunes.apple.com`, `apps.apple.com` and `play.google.com` is needed for live store data, and to the image CDNs (`is1-ssl.mzstatic.com` … `is5-ssl.mzstatic.com`, `play-lh.googleusercontent.com`) for viewing icons and screenshots. The audit runs a network preflight and records blocked hosts instead of guessing. Without network access, the skill works from your repo files and console exports. Apple rate-limits bursts (HTTP 403/429); the scripts back off automatically (10/20/40 s; set `ASO_BACKOFF_BASE` to change the base).
 
 ## The tools (usable on their own)
 
@@ -85,12 +85,16 @@ Uninstall with `./uninstall.sh`. Requires Python 3.8+. Network access to `itunes
 python3 scripts/metadata_lint.py fastlane/metadata --keywords "habit tracker,daily planner" --competitors "Streaks"
 ```
 ```bash
-# Build the optimal iOS keyword field, with an overflow field for a cross-localization locale
-python3 scripts/keywords.py pack --title "Habitly: Habit Tracker" --subtitle "Daily Routine Planner" \
-    --candidates candidates.txt --locales 2
+# Which of the US storefront's extra languages already have a live listing? (free ones can carry overflow keywords)
+python3 scripts/store_fetch.py ios-locales --id 123456789 --country us
 ```
 ```bash
-# Which target phrases can this listing rank for at all?
+# Build the optimal iOS keyword field, plus an overflow field for a free cross-localization locale
+python3 scripts/keywords.py pack --title "Habitly: Habit Tracker" --subtitle "Daily Routine Planner" \
+    --candidates candidates.txt --category "Health & Fitness" --locales 2 --exclude-locales es-MX
+```
+```bash
+# Which target phrases can this listing rank for at all? (--ranks marks terms the app already ranks for)
 python3 scripts/keywords.py coverage --listing examples/listing.ios.good.json --targets "habit tracker,mood journal"
 ```
 ```bash
@@ -118,6 +122,14 @@ python3 scripts/repo_scan.py ./my-app
 ```bash
 # Write lint-clean proposals into fastlane metadata (diff first)
 python3 scripts/metadata_apply.py --proposal proposal.json --target fastlane/metadata --dry-run
+```
+```bash
+# Marketing site: H1, Smart App Banner, JSON-LD, badge links + campaign params, FAQ, AASA / assetlinks
+python3 scripts/web_check.py https://example.com --json
+```
+```bash
+# Check findings files, then build the report
+python3 scripts/report.py --audit-dir my-app-aso --validate-only
 ```
 
 ## What's inside

@@ -69,6 +69,8 @@ Changes "may take up to 24 hours" to appear after release.
   - At least one iPhone Dynamic Island set (medium 6.1"/6.3", 1179×2556 or 1206×2622; or large 6.9", 1320×2868). [Conflict: 2024–25 guidance named 6.9"/6.5" as required. Verify in ASC.]
   - iPad 13" (2064×2752 or 2048×2732) if the app runs on iPad.
   - **iPhone Duo** (outer 1398×2034, inner 2007×2853): required from **April 2027** for apps on the iOS 27.1 SDK+. Providing them adds a "made for iPhone Duo" badge.
+  - **6.5" fallback:** a 6.5" set (1284×2778 or 1242×2688) is still accepted as the iPhone set; the store scales it for larger displays. A live app that ships only 6.5" is therefore **not** a critical. Rate a missing 6.9" (or Dynamic Island) set **medium** (shown scaled/letterboxed on the newest phones, weaker first impression) or **low**, unless App Store Connect actually blocks submission for that app.
+- **Detecting coverage on a live listing:** the public product page lists screenshots per `mediaType` (`ios-page` → `screenshots`). Keys seen on live pages (Dec 2026): `iphone_6_5` (6.5"), `iphone_d73` (6.1"/6.3" Dynamic Island), `iphone_d74` (6.9"), `ipadPro_2018` (iPad 12.9"/13"), `appleWatch_2022` (and older `appleWatch_20xx`), `mac`. No `iphone_d74` and no `iphone_d73` = no Dynamic Island set; iPhone Duo keys weren't observed yet. Check with `assets_check.py --platform ios --manifest raw/ios-page.json`.
 - Other iPhone sizes:
   - 6.5": 1284×2778 or 1242×2688
   - 5.8"/6.1" Face ID: 1170×2532, 1125×2436, 1080×2340
@@ -110,7 +112,7 @@ Changes "may take up to 24 hours" to appear after release.
   - **Assign keywords from your latest approved version's keyword field**, so the CPP replaces the default page for those searches. Each keyword combination must belong to only one page. The page is searchable only once it's approved and visible.
   - Deep links per CPP (iOS 18+). Usable in Apple Ads (search results, Today, Search tab), `SKOverlay` and `SKStoreProductViewController`.
   - Analytics per page (impressions, downloads, conversion, retention, proceeds) once a page has ≥5 first-time downloads.
-  - Apple: **+2.5 pp** average conversion vs a **1.6%** default-page baseline.
+  - Apple: traffic referred to a CPP converted on average **2.5 percentage points** higher than default product pages, a **156%** relative lift over their **1.6%** average (developer.apple.com/app-store/custom-product-pages; referral and paid traffic, not search) [Official, per docs/research 2026-12; not re-fetched for 1.1.0]. The 1.6% is a referral-traffic baseline: don't compare it with search or page-view conversion benchmarks.
   - CPPs can show a tailored creative asset per search keyword (iOS 27).
 - **PPO (product page optimization):**
   - Up to **3 treatments**, up to **90 days**, one test at a time.
@@ -118,6 +120,7 @@ Changes "may take up to 24 hours" to appear after release.
   - Not available on CPPs, Watch or iMessage pages.
   - You set the traffic allocation, and each user sees the same treatment throughout.
   - Wait for ≥90% confidence. A new version released mid-test may skew the results.
+  - **Release freeze:** check the release cadence first (version history dates in `ios-page`). If the app ships more often than the planned test duration (e.g. 6 releases in 42 days), plan a release freeze for the test window or schedule the test between releases; otherwise the result is confounded.
   - Peak Brain Training: icon **+8%** at >98% confidence.
 
 ## 6. In-App Events & promoted IAP [Official]
@@ -132,6 +135,7 @@ Changes "may take up to 24 hours" to appear after release.
   - In-App Event badges in the Apple Games app (2026): "In-Game Offer", "Now On Sale", "Try Before You Buy".
 - **Promoted IAP:**
   - Up to **20** on the product page. Can appear in search; consumables never do.
+  - The public page's In-App Purchases text list shows the top IAPs with prices (`ios-page` → `in_app_purchases`); that list alone doesn't say which ones are *promoted*. Promoted IAPs appear on the page as product cards with an image, description and product id, which `ios-page` exposes as `promoted_in_app_purchases` [Observed]. A non-empty `promoted_in_app_purchases` is evidence that promoted IAPs are set up; an empty one is not proof they aren't (the shelf can be hidden or ordered per storefront), so confirm in App Store Connect before claiming they are missing.
   - Image 1024×1024, no text overlay, not a screenshot.
   - Requires `paymentQueue(_:shouldAddStorePayment:for:)`.
 - **Offer codes** cover all IAP types (Oct 2025). IAP promo codes ended Mar 26, 2026.
@@ -158,7 +162,17 @@ Changes "may take up to 24 hours" to appear after release.
   - Claim a feature only if every common task supports it.
   - Shows "not indicated" when blank. Searchable. Voluntary now, required later.
 - **Age ratings:** 4+, 9+, 13+, 16+, 18+. Social-media capability → 13+ and a "Social Media" descriptor (required from Sept 2026). Category drives the iOS 27 Time Allowances bucket.
-- Privacy nutrition labels (editable any time).
+- Privacy nutrition labels (editable any time). A "Crash Data" data type in the label is evidence that the app collects crash reports.
+- **App size:** apps over **200 MB** ask for confirmation before downloading over cellular (the user can change this setting), which costs installs on the go. Read the size from the lookup (`size_bytes`) and, with a repo, the Xcode **App Thinning Size Report** (Archive → Distribute → export with thinning) for the per-device install size. Over 200 MB on the most common devices → medium.
+
+### Subscriptions: Guideline 3.1.2 checklist
+For auto-renewable subscriptions, check the listing and the app:
+- [ ] **Terms of Use (EULA)** link: in the App Description or the EULA field in App Store Connect (Apple's standard EULA is fine if you link it).
+- [ ] **Privacy policy** link in the Privacy Policy URL field (and inside the app).
+- [ ] Inside the purchase flow: subscription title, length, price (and price per unit if shown), what's included, and that it **auto-renews** until cancelled, with how to cancel.
+- [ ] Description wording matches: name the subscription model ("free with optional subscription") and mention auto-renewal; no exact prices in name, subtitle or screenshots (2.3.7).
+- [ ] Free-trial terms state what happens when the trial ends.
+`metadata_lint.py --has-subscriptions` flags a description with no subscription/renewal wording.
 
 ## 9. Analytics [Official]
 - Funnel: unique impressions → unique product page views → downloads, plus conversion rate.

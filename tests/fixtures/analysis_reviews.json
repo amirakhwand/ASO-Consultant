@@ -1,0 +1,191 @@
+[
+ {
+  "id": "0",
+  "rating": 5,
+  "title": "Great",
+  "text": "Great habit tracker, love it",
+  "version": "9.9",
+  "author": "u",
+  "date": "2026-08-01T10:00:00-07:00"
+ },
+ {
+  "id": "1",
+  "rating": 5,
+  "title": "Great",
+  "text": "Great habit tracker, love it",
+  "version": "9.9",
+  "author": "u",
+  "date": "2026-08-02T10:00:00-07:00"
+ },
+ {
+  "id": "2",
+  "rating": 5,
+  "title": "Great",
+  "text": "Great habit tracker, love it",
+  "version": "9.9",
+  "author": "u",
+  "date": "2026-08-03T10:00:00-07:00"
+ },
+ {
+  "id": "3",
+  "rating": 5,
+  "title": "Great",
+  "text": "Great habit tracker, love it",
+  "version": "9.9",
+  "author": "u",
+  "date": "2026-08-04T10:00:00-07:00"
+ },
+ {
+  "id": "4",
+  "rating": 5,
+  "title": "Great",
+  "text": "Great habit tracker, love it",
+  "version": "9.9",
+  "author": "u",
+  "date": "2026-08-05T10:00:00-07:00"
+ },
+ {
+  "id": "5",
+  "rating": 5,
+  "title": "Great",
+  "text": "Great habit tracker, love it",
+  "version": "9.9",
+  "author": "u",
+  "date": "2026-08-06T10:00:00-07:00"
+ },
+ {
+  "id": "6",
+  "rating": 4,
+  "title": "Nice",
+  "text": "Simple daily routine planner",
+  "version": "2.1",
+  "author": "u",
+  "date": "2026-09-10T10:00:00-07:00"
+ },
+ {
+  "id": "7",
+  "rating": 5,
+  "title": "Nice",
+  "text": "Simple daily routine planner",
+  "version": "2.1",
+  "author": "u",
+  "date": "2026-09-11T10:00:00-07:00"
+ },
+ {
+  "id": "8",
+  "rating": 5,
+  "title": "Nice",
+  "text": "Simple daily routine planner",
+  "version": "2.1",
+  "author": "u",
+  "date": "2026-09-12T10:00:00-07:00"
+ },
+ {
+  "id": "9",
+  "rating": 4,
+  "title": "Nice",
+  "text": "Simple daily routine planner",
+  "version": "2.1",
+  "author": "u",
+  "date": "2026-09-13T10:00:00-07:00"
+ },
+ {
+  "id": "10",
+  "rating": 5,
+  "title": "Nice",
+  "text": "Simple daily routine planner",
+  "version": "2.1",
+  "author": "u",
+  "date": "2026-09-14T10:00:00-07:00"
+ },
+ {
+  "id": "11",
+  "rating": 5,
+  "title": "Nice",
+  "text": "Simple daily routine planner",
+  "version": "2.1",
+  "author": "u",
+  "date": "2026-09-15T10:00:00-07:00"
+ },
+ {
+  "id": "12",
+  "rating": 1,
+  "title": "Crashes",
+  "text": "Crashes every time I open it after the update",
+  "version": "2.2",
+  "author": "u",
+  "date": "2026-10-01T10:00:00-07:00"
+ },
+ {
+  "id": "13",
+  "rating": 1,
+  "title": "Rate spam",
+  "text": "It keeps asking me to rate it every time I open the app",
+  "version": "2.2",
+  "author": "u",
+  "date": "2026-10-02T10:00:00-07:00"
+ },
+ {
+  "id": "14",
+  "rating": 2,
+  "title": "Refund",
+  "text": "I was charged twice and want a refund",
+  "version": "2.2",
+  "author": "u",
+  "date": "2026-10-03T10:00:00-07:00"
+ },
+ {
+  "id": "15",
+  "rating": 1,
+  "title": "Account",
+  "text": "There is no way to delete my account",
+  "version": "2.2",
+  "author": "u",
+  "date": "2026-10-04T10:00:00-07:00"
+ },
+ {
+  "id": "16",
+  "rating": 5,
+  "title": "Fine",
+  "text": "Works fine for me",
+  "version": "2.2",
+  "author": "u",
+  "date": "2026-10-05T10:00:00-07:00"
+ },
+ {
+  "id": "17",
+  "rating": 1,
+  "title": "Would not recommend",
+  "text": "I would not recommend this app, the new UI is terrible.",
+  "version": "2.2",
+  "author": "u",
+  "date": "2026-10-06T10:00:00-07:00"
+ },
+ {
+  "id": "18",
+  "rating": 3,
+  "title": "Okay",
+  "text": "Please contact us to join the beta, says the app. The build is genuinely required.",
+  "version": "2.3",
+  "author": "u",
+  "date": "2026-11-20T10:00:00-07:00"
+ },
+ {
+  "id": "19",
+  "rating": 3,
+  "title": "Paywall",
+  "text": "Everything is behind a paywall, I won\u2019t pay for this",
+  "version": "2.3",
+  "author": "u",
+  "date": "2026-11-21T10:00:00-07:00"
+ },
+ {
+  "id": "20",
+  "rating": 5,
+  "title": "Love",
+  "text": "Best app, highly recommend",
+  "version": "2.3",
+  "author": "u",
+  "date": "2026-11-22T10:00:00-07:00"
+ }
+]

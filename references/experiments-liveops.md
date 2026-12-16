@@ -10,15 +10,26 @@
 | Duration | ≤90 days | auto-ends at 6 months |
 | Confidence | indicator at ≥90% | you set it (90% default → 1 in 10 results is a false positive) |
 | Metric | conversion (impressions → downloads) | first-time installers or **retained first-time installers** (recommended) |
-| Limits | not on CPPs; alternate icons must ship in the binary; a new version mid-test skews results | no split by traffic source → noisy |
+| Limits | not on CPPs; alternate icons must ship in the binary; a new version mid-test skews results (plan a release freeze for the test window) | no split by traffic source → noisy |
 
 ### Method
 1. **Hypothesis:** "Leading with the outcome ('Build habits that stick') instead of the feature list will lift conversion for search traffic, because searchers already know the category."
 2. **One variable per test**, or bold concept-vs-concept tests first, then iterate on details.
-3. **Sample size:** two-proportion test, 80% power.
-   - Rough guide at baseline CVR *p* and relative MDE *d*: n per arm ≈ 16·p(1−p)/(p·d)².
-   - Example: p = 30%, d = 10% → ~3,700 page visitors per arm. p = 5%, d = 10% → ~30,000.
+3. **Sample size:** two-proportion test.
+   - Rough guide at baseline CVR *p* and relative MDE *d*: **n per arm** ≈ k·p(1−p)/(p·d)².
+   - **k = 16** assumes α = 0.05 two-sided (95% confidence) and 80% power (2·(1.96 + 0.84)² ≈ 15.7). For the 90% confidence that PPO and Play show by default, use **k ≈ 12.4** (2·(1.645 + 0.84)²).
+   - n is **per arm**. Every extra treatment adds a full n: original + 3 treatments needs 4n visitors.
+   - **Duration:** weeks = ceil(n · arms / (weekly impressions or page views · share of traffic in the test)), rounded up to whole weeks.
+   - n per arm, k = 16 (k = 12.4 in brackets):
+
+     | baseline p | d = 10% | d = 20% | d = 30% |
+     |---|---:|---:|---:|
+     | 3% | 51,700 (40,100) | 12,900 (10,000) | 5,700 (4,500) |
+     | 5% | 30,400 (23,600) | 7,600 (5,900) | 3,400 (2,600) |
+     | 30% | 3,700 (2,900) | 930 (720) | 420 (320) |
+   - No traffic data (store-only audit, no App Store Connect / Play Console access): output this table with the formula for weeks and write an `info` finding that the duration needs the user's weekly impressions. Don't invent traffic.
    - **Low-traffic apps should test bold changes.**
+   - **Release cadence:** a new app version mid-test skews PPO. Check the version history; if releases come more often than the test length, plan a release freeze for the test window.
 4. **Run whole weeks** (7, 14, 21 days). Don't stop at the first significant reading.
 5. On Play, use **A/B/B** (two identical B arms). If the B arms disagree, don't trust the result.
 6. Use **95% confidence** for irreversible or brand changes (an icon rebrand).
@@ -48,7 +59,7 @@
 - Paid campaigns: match ad creative to the page.
 - Seasons: New Year, back-to-school, holidays, big sports events.
 - Play: churned-user listing → "What's new since you left".
-- Customize at least screenshots 1–2. Measure conversion, retention and proceeds per page. Apple reports **+2.5 pp** average CVR.
+- Customize at least screenshots 1–2. Measure conversion, retention and proceeds per page. Apple: traffic referred to a CPP converted on average **2.5 percentage points** higher than default product pages, a **156%** relative lift over their **1.6%** average (developer.apple.com/app-store/custom-product-pages; referral and paid traffic, not search) [Official, per docs/research 2026-12; not re-fetched for 1.1.0]. The 1.6% is a referral-traffic baseline: don't compare it with search or page-view conversion benchmarks.
 
 ## 3. LiveOps
 ### Apple In-App Events
@@ -60,6 +71,7 @@
 - **Bad:** daily rewards, price-only promos.
 - Copy: no prices, no "#1/best", no ALL CAPS, no text on media.
 - 51% of top games ran >5 events in a year (AppTweak 2026). Run one every 2–4 weeks if you have real content.
+- Read the app's and competitors' current events from `ios-page` → `app_events` (title, badge, dates).
 
 ### Google Play Promotional content
 - Events ≤4 weeks; major updates 28 days; pre-registration announcements 1 week.

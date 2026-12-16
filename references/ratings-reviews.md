@@ -8,6 +8,12 @@ Ratings feed ranking on both stores [Official]. They're shown on the search card
 - Volume and recency matter. Play weights recent ratings, and both stores show ratings **per country** (Play also per device type).
 - Apple: the summary rating is per territory. You can reset it on a new version, but **use this sparingly**: it wipes social proof.
 
+### Which number to use for what
+- **Written reviews skew negative.** People who write a review are angrier than people who only tap stars. In the Dec 2026 test run, a 500-review RSS sample averaged **3.83★** while the store aggregate was **4.79★** (149,785 ratings). Never report the sample average as the app's rating.
+- **Rating health** (level, distribution): use the store aggregate and its histogram (`ios-lookup` / `ios-page` rating, rating_count and ratingCounts; `play-details`).
+- **Themes and trend**: use the review sample, read by date (monthly buckets and per-version averages from `reviews_analyze.py`), not against the store aggregate.
+- **Current version vs all-time on iOS:** the lookup's `averageUserRatingForCurrentVersion` / `userRatingCountForCurrentVersion` currently mirror the all-time values, so they can't show a regression. Derive the recent trend from the dated review sample.
+
 ## 2. Prompt implementation (auto-fixable in code)
 
 ### Rules [Official]
@@ -33,13 +39,15 @@ See `fix-recipes.md` for Swift, SwiftUI, Kotlin, Flutter, React Native and Expo 
 
 ## 3. Review analysis workflow
 1. Pull reviews:
-   - iOS: `store_fetch.py ios-reviews --id <id> --pages 10` (≤500 most recent per country).
+   - iOS: `store_fetch.py ios-reviews --id <id> --pages 10 --out raw/ios-reviews.json` (≤500 most recent per country; `--out` keeps the reviews out of your context and prints a one-line summary). The RSS feed carries no developer-reply status.
    - Android: ask for a Play Console CSV export, or WebFetch the listing.
    - Or use the App Store Connect API (`customerReviews`) / Play Developer API (`reviews`, last 7 days) with the user's keys.
 2. `reviews_analyze.py reviews.json` gives:
    - rating mix
    - negative themes: crash, performance, login, ads, pricing, sync, UX, feature requests, notifications, support, privacy
-   - per-version trend
+   - per-version trend (versions ordered by the date of their latest review, regressions flagged when a version's average is ≥0.5★ below the trailing mean with n ≥ 5) and monthly buckets
+   - `policy_signals`: review-prompt spam ("asks me to rate every time I open it"), account-deletion and refund/charge complaints. Prompt spam is a 5.6.1 / HIG problem as well as a rating problem
+   - `--max-rating 2` restricts the run to 1-2★ reviews, for complaint themes (yours or a competitor's)
    - user language for keywords and captions
    - a reply-first queue
 3. Map each top negative theme to an owner: bug → engineering, pricing → product, confusion → onboarding/UX, missing feature → roadmap. Fix the top theme before running any rating campaign; prompting unhappy users just produces 1★ reviews.

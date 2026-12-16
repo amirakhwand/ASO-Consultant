@@ -17,6 +17,7 @@ Every proposal (metadata, creative brief, code change, growth tactic) is checked
 | Choosing an irrelevant category to game charts | Apple 2.3.5; Google | The most relevant category; secondary category as a hedge (iOS) |
 | Multiple copies or near-duplicates of the same app to capture more keywords | Apple 4.3 Spam; Google Repetitive Content | One app, CPPs/CSLs, localization |
 | Impersonating brands or official affiliation in the developer name or icon | Apple 4.1, 5.2.1, 5.6.2; Google Impersonation | Your own brand |
+| Health or medical claims: diagnosis, treatment, cure, or measurement-accuracy claims ("measure stress levels", "detects anxiety", "perfect for ADHD", "clinically proven") without regulatory clearance or published validation, in any metadata or screenshot | Apple 1.4.1 (medical apps that could give inaccurate data or readings face greater scrutiny; must disclose data and methodology), 5.1.3 (health data); Google Health apps / Health Content and Services policy (no misleading or unverified health claims) | Trend and awareness wording: "See your HRV trends", "Notice how your routines affect how you feel", "Designed with ADHD users in mind" (only if true). Note "not a medical device" where relevant. Name **Apple Health** in plain text only: no Apple logos or Health app icon in screenshots or creatives (Apple trademark guidelines; use Apple's official "Works with Apple Health" badge only under its terms) |
 
 ## Apple-specific
 - **No prices or discount amounts** in the name, subtitle, keywords, screenshots, previews or creative assets (2.3.7, 2.3.14). Promotional text can mention a sale without a specific price figure. Keep exact prices out of the description too (Apple best practice).
@@ -27,6 +28,7 @@ Every proposal (metadata, creative brief, code change, growth tactic) is checked
 - **Keyword field:** no "app", category names, competitor names, or terms irrelevant to the app.
 - "For Kids" / "For Children" is reserved for the Kids category (2.3.8).
 - What's New must describe significant changes (2.3.12).
+- **Subscriptions (3.1.2):** auto-renewing subscriptions need a Terms of Use (EULA) link and a privacy policy link in the metadata, and clear renewal terms in the app. See the checklist in `ios-app-store.md` §8.
 
 ## Google Play-specific
 - **Title, icon, developer name:**

@@ -1,0 +1,75 @@
+{
+ "platform": "ios",
+ "id": "1",
+ "screenshots": {
+  "iphone_6_5": {
+   "app_platform": "phone",
+   "screenshots": [
+    {
+     "width": 1242,
+     "height": 2688
+    },
+    {
+     "width": 1242,
+     "height": 2688
+    },
+    {
+     "width": 1242,
+     "height": 2688
+    },
+    {
+     "width": 1242,
+     "height": 2688
+    },
+    {
+     "width": 1242,
+     "height": 2688
+    },
+    {
+     "width": 1242,
+     "height": 2688
+    }
+   ],
+   "videos": 0,
+   "count": 6
+  },
+  "ipadPro_2018": {
+   "app_platform": "pad",
+   "screenshots": [
+    {
+     "width": 2048,
+     "height": 2732
+    },
+    {
+     "width": 2048,
+     "height": 2732
+    }
+   ],
+   "videos": 0,
+   "count": 2
+  },
+  "appleWatch_2022": {
+   "app_platform": "watch",
+   "screenshots": [
+    {
+     "width": 410,
+     "height": 502
+    },
+    {
+     "width": 410,
+     "height": 502
+    },
+    {
+     "width": 410,
+     "height": 502
+    },
+    {
+     "width": 410,
+     "height": 502
+    }
+   ],
+   "videos": 0,
+   "count": 4
+  }
+ }
+}

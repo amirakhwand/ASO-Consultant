@@ -42,12 +42,14 @@ jobs:
 ---
 ## 2. In-app review prompt (success-moment trigger)
 
-### Swift / SwiftUI (iOS 16+)
+### Swift / SwiftUI (iOS 15+; StoreKit 2 API on iOS 16+)
+Check the deployment target first (`IPHONEOS_DEPLOYMENT_TARGET`, or `minimum_os_version` in the lookup). `AppStore.requestReview(in:)` and `@Environment(\.requestReview)` need iOS 16; below that, fall back to `SKStoreReviewController.requestReview(in:)`.
 ```swift
 import StoreKit
 import SwiftUI
+import UIKit
 
-/// Decides whether this is a good moment to ask. Call after a success moment.
+/// Decides whether this is a good moment to ask. Count successes where they happen; ask after the UI settles.
 @MainActor
 final class ReviewPromptPolicy {
     static let shared = ReviewPromptPolicy()
@@ -76,26 +78,44 @@ final class ReviewPromptPolicy {
         d.set(Date(), forKey: "rp.lastAsked")
         d.set(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String, forKey: "rp.lastVersionAsked")
     }
+
+    /// Asks the system (which decides whether to show anything) if the policy allows it.
+    func askIfAppropriate() {
+        guard shouldAsk, let scene = UIApplication.shared.connectedScenes
+            .first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene else { return }
+        if #available(iOS 16, *) {
+            AppStore.requestReview(in: scene)
+        } else {
+            SKStoreReviewController.requestReview(in: scene)   // iOS 14-15 fallback
+        }
+        markAsked()
+    }
 }
 
-// In the view where the success moment happens (e.g. after completing a workout):
-struct WorkoutDoneView: View {
-    @Environment(\.requestReview) private var requestReview
+// Count the success in the action that completes it (not in .task/.onAppear, which re-run on every appearance
+// and double-count), then ask once the success UI has settled.
+struct HabitRow: View {
+    let habit: Habit
+    @State private var justCompleted = false
     var body: some View {
-        SuccessContent()
-            .task {
-                ReviewPromptPolicy.shared.recordSuccess()
-                try? await Task.sleep(for: .seconds(1.5))   // let the success UI settle
-                if ReviewPromptPolicy.shared.shouldAsk {
-                    requestReview()                          // system decides whether to show
-                    ReviewPromptPolicy.shared.markAsked()
-                }
-            }
+        Button("Mark done") {
+            habit.complete()
+            ReviewPromptPolicy.shared.recordSuccess()
+            justCompleted = true
+        }
+        .task(id: justCompleted) {                                 // iOS 15+
+            guard justCompleted else { return }
+            try? await Task.sleep(nanoseconds: 1_500_000_000)       // let the success UI settle
+            ReviewPromptPolicy.shared.askIfAppropriate()
+            justCompleted = false
+        }
     }
 }
 ```
+- The button completes the user's task; it is not a "Rate us" button. The prompt comes from the policy after a delay, and only when every condition holds.
+- Apps that target iOS 16+ only may use SwiftUI's `@Environment(\.requestReview)` instead of the scene lookup. Keep the same `shouldAsk` check and `markAsked()`, and still record successes in the action.
 - UIKit: `if let scene = view.window?.windowScene { AppStore.requestReview(in: scene) }`.
-- Replace any `SKStoreReviewController.requestReview()` (deprecated).
+- Replace any `SKStoreReviewController.requestReview()` call (the scene-less form is deprecated since iOS 14, the whole class since iOS 18). Keep `SKStoreReviewController.requestReview(in:)` only as the pre-iOS 16 fallback above.
 - "Rate us" button in Settings:
   `openURL(URL(string: "https://apps.apple.com/app/id<APP_ID>?action=write-review")!)`
 
@@ -229,7 +249,7 @@ android {
 ---
 ## 7. Localization scaffolding
 - Add a localized metadata folder per target locale. Fill it with **locale-specific keyword research**, not literal translation.
-- iOS: add the overflow keyword locale (e.g. `es-MX/keywords.txt` for the US storefront). See `localization.md`.
+- iOS: add the overflow keyword locale only in a slot the app does not serve as a real listing (check with `store_fetch.py ios-locales`; e.g. `vi/keywords.txt` for the US storefront when there is no Vietnamese listing or UI). Never put English overflow into a live es-MX listing. See `localization.md` (decision table).
 - Add app UI string catalogs (`Localizable.xcstrings`, `values-xx/strings.xml`) only if the user asks. That's a product decision.
 
 ---

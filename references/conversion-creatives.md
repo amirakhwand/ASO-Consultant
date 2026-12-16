@@ -67,7 +67,7 @@ Visibility gets you seen. Conversion gets you installed, and on both stores conv
 **Seasonal sets:** they can win big (World of Warships +15%, CA +31%) or lose (Angry Birds 2's seasonal set lost by 1.5% to evergreen art [Official]). Test them, and keep them time-boxed.
 
 **Specs:**
-- iOS: up to 10. 6.9" = 1320×2868 (largest size required; scaled down for smaller displays). iPad 13" = 2064×2752. iPhone Duo sizes are required from April 2027 (WWDC26).
+- iOS: up to 10 per device size. Largest iPhone set: 6.9" = 1320×2868 (scaled down for smaller displays). A 6.5" set (1284×2778 / 1242×2688) is still accepted as the iPhone fallback, so a missing 6.9" set on a live app is medium/low, not critical (`ios-app-store.md` §3, which also lists the `mediaType` keys for checking a live page). iPad 13" = 2064×2752. iPhone Duo sizes are required from April 2027 (WWDC26).
 - Play: 2–8 per device type, 320–3840 px, ≤2.3:1. **≥4 at ≥1080 px** to be eligible for promotion. Foldable screenshots are required from April 2027.
 
 ## 4. Preview video
@@ -111,7 +111,7 @@ Visibility gets you seen. Conversion gets you installed, and on both stores conv
   - Vary screenshots, previews and promotional text.
   - **Assign keywords so a CPP replaces the default page in organic search** (from the keyword field).
   - Deep links per CPP (iOS 18+).
-  - Apple reports **+2.5 pp conversion on average** (from a 1.6% baseline). CBS Sports saw +20%, State of Survival +33% with −14% CPI.
+  - Apple: traffic referred to a CPP converted on average **2.5 percentage points** higher than default product pages, a **156%** relative lift over their **1.6%** average (developer.apple.com/app-store/custom-product-pages; referral and paid traffic, not search) [Official, per docs/research 2026-12; not re-fetched for 1.1.0]. The 1.6% is a referral-traffic baseline: don't compare it with search or page-view conversion benchmarks. CBS Sports saw +20%, State of Survival +33% with −14% CPI.
   - PPO isn't available on CPPs.
 - **Play custom store listings: up to 50**, by country, search keyword, user state, pre-registration or URL. Gemini can generate a keyword CSL in one click (2026). Target keywords where you already rank top 10.
 - **How to map pages:**

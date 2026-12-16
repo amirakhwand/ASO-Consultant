@@ -100,6 +100,7 @@ Last verified: 2026-12-16. Labels: **[Official]** Apple or Google, **[Consensus]
    - Play: title → short description → natural repetition in the full description.
    - Check coverage with `keywords.py coverage`.
 6. **Track** 30–100 keywords per locale weekly (`store_fetch.py rank`). Keep terms that rank in the top 10 *and* convert. Replace terms stuck below #50 or bringing irrelevant users.
+   - **Rank source caveat:** `store_fetch.py rank` reads the iTunes Search API (`itunes.apple.com/search`). Its order only **approximates** App Store search order: the store personalizes results, puts Apple Ads above organic results, and can differ by device and session. Use it for trends and for "ranked in the top 10 vs not at all", not as an exact position. Rows with `status: error` are failed requests; `rank: null` with `status: ok` means not in the `results_checked` results.
 
 ## 5. Categories & charts
 - Charts are per country and driven mainly by **recent download velocity** (hours to days). Apple removed Top Grossing from the iOS UI; Play still shows it.

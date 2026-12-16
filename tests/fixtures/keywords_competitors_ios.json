@@ -1,0 +1,91 @@
+[
+ {
+  "platform": "ios",
+  "id": 1438388363,
+  "bundle_id": "com.davetech.habit",
+  "title": "Habit Tracker",
+  "developer_name": "InnerGrow",
+  "description": "Habit Tracker: A simple daily planner to schedule and track your routine, making it easy to build lasting habits. \nJoin 15M+ happy users, achieve your goals, and make every day count!\nMore than a self-care companion, it lets you share with others to grow and improve together. \n\n----Useful Features----\n\nSync with Apple Health: Track water intake, steps, sleep, exercise, and calories to seamlessly m",
+  "primary_genre": "Productivity",
+  "genres": [
+   "Productivity",
+   "Health & Fitness"
+  ],
+  "rank": 1,
+  "subtitle": null
+ },
+ {
+  "platform": "ios",
+  "id": 6443918070,
+  "bundle_id": "com.roehl.habitkit",
+  "title": "Habit Tracker - HabitKit",
+  "developer_name": "Sebastian Roehl",
+  "description": "Big life changes do not start big. They start with one small habit, done today, done again tomorrow. HabitKit turns those daily wins into a colorful grid of tiles, one square for every day you show up, so you can finally see yourself becoming the person you want to be.\n\nThat visible progress is the whole secret behind HabitKit, a beautifully simple habit tracker. When your grid looks this good, yo Visit https://habitkit.app/help or www.example.com for help. Join http://foo.bar",
+  "primary_genre": "Productivity",
+  "genres": [
+   "Productivity"
+  ],
+  "rank": 2,
+  "subtitle": null
+ },
+ {
+  "platform": "ios",
+  "id": 1528595748,
+  "bundle_id": "com.finch.finch",
+  "title": "Finch: Self-Care Pet",
+  "developer_name": "Finch Care Public Benefit Corporation",
+  "description": "Meet your new self-care best friend! Finch is a self-care pet app that helps you feel prepared and positive, one day at a time. Take care of your pet by taking care of yourself! Choose from a wide variety of self-care exercises personalized for you.\n\nTHE BEST DAILY SELF-CARE APP\n\nStruggling with stress, mental health, or need motivation? Is self-care a chore? Finch makes self-care finally feel rew",
+  "primary_genre": "Health & Fitness",
+  "genres": [
+   "Health & Fitness",
+   "Lifestyle"
+  ],
+  "rank": 3,
+  "subtitle": null
+ },
+ {
+  "platform": "ios",
+  "id": 1547137474,
+  "bundle_id": "me.onrise",
+  "title": "Onrise: Habit Tracker & Focus",
+  "developer_name": "Maximilian Munker",
+  "description": "Onrise helps you to build beneficial habits, provides a Pomodoro timer to work more effectively and increase productivity, and a journal to keep track of everything. Standing on the latest research about behavior design and productivity, Onrise is your guide to achieving your goals. Give it a try and become the person you aspire to be!",
+  "primary_genre": "Productivity",
+  "genres": [
+   "Productivity",
+   "Health & Fitness"
+  ],
+  "rank": 4,
+  "subtitle": null
+ },
+ {
+  "platform": "ios",
+  "id": 1450486923,
+  "bundle_id": "com.alt.goodmorning",
+  "title": "Routine Planner, Habit Tracker",
+  "developer_name": "Routinery Corp.",
+  "description": "You've checked the boxes. The day still didn't happen.\n\nRoutinery tracks your routines and then runs them with you.\n\nApp of the Day 2026 (Apple) - Best ADHD App of 2025 (Forbes Health) - 5 million downloads\n\nA habit tracker, routine tracker and day planner in one. Stack small habits into a daily routine, break it into 1-5 minute steps, and each step runs on its own timer while a voice calls out wh",
+  "primary_genre": "Productivity",
+  "genres": [
+   "Productivity",
+   "Health & Fitness"
+  ],
+  "rank": 5,
+  "subtitle": null
+ },
+ {
+  "platform": "ios",
+  "id": 983826477,
+  "bundle_id": "com.beHappy.Productive",
+  "title": "Productive - Habit Tracker",
+  "developer_name": "Mosaic S.r.l.",
+  "description": "Meet Productive - the app that helps you build positive life-changing habits. With Productive, you can set personal goals, track your progress, and focus on what makes you healthier, happier and more productive!\n\nFEATURES\n\nHABIT MANAGEMENT\nCreate, complete, stop, or pause habits whenever it is convenient for you. Add notes to your habits to highlight the main points during the day.\n\nPROGRAMS\nСhoos",
+  "primary_genre": "Productivity",
+  "genres": [
+   "Productivity",
+   "Health & Fitness"
+  ],
+  "rank": 6,
+  "subtitle": null
+ }
+]

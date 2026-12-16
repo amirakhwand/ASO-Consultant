@@ -6,7 +6,7 @@ argument-hint: "[command] [app id | package | store URL | repo path]"
 license: MIT
 metadata:
   author: claude-aso contributors
-  version: "1.0.0"
+  version: "1.1.0"
   category: marketing
 ---
 
@@ -91,11 +91,12 @@ Specialist agents live in `${CLAUDE_PLUGIN_ROOT}/agents/`. When they're availabl
 ## Scripts
 | Script | Purpose |
 |---|---|
-| `store_fetch.py` | iOS lookup, page, search, suggest, reviews and charts; Play details, search and suggest; rank checks; competitor sets |
-| `metadata_lint.py` | limits, policy and best-practice lint for JSON listings or fastlane dirs (`--keywords`, `--competitors`, `--brand`) |
-| `keywords.py` | `pack` (iOS 100-byte field + overflow locales), `coverage`, `density`, `extract` (competitor gap), `combos`, `score` |
-| `reviews_analyze.py` | themes, versions, user language, reply queue (JSON or console CSV) |
-| `assets_check.py` | icon, screenshot and feature-graphic specs (iOS and Play) |
+| `store_fetch.py` | iOS lookup, page (rating, promo text, IAPs, privacy/accessibility labels, versions, events, screenshots per device), listing, locales (live vs fallback), search, suggest, reviews and charts; Play details, listing, search and suggest; rank checks; merged competitor sets |
+| `metadata_lint.py` | limits, policy and best-practice lint for JSON listings or fastlane dirs (`--keywords`, `--competitors`, `--brand`; `--role overflow`, `--kind event\|cpp\|promo-content`, `--extra-keywords` / `--extra-listing`, `--has-subscriptions`) |
+| `keywords.py` | `pack` (iOS 100-byte field + phrase-aware overflow locales), `coverage` (`--ranks`), `density`, `extract` (competitor gap), `combos`, `score` (exclude / defend buckets), `estimate` (documented popularity/difficulty estimates) |
+| `reviews_analyze.py` | themes, versions by date, monthly trend, regressions, policy signals, user language, reply queue (JSON or console CSV; `--max-rating N`) |
+| `assets_check.py` | icon, screenshot and feature-graphic specs (iOS and Play); `--manifest` checks a live listing's sets without local files |
 | `repo_scan.py` | project type, metadata sources, review-prompt correctness, deep links, web tags, target SDK, size config, localization |
-| `metadata_apply.py` | write lint-clean proposals into fastlane or EAS metadata files (with diff, `--dry-run`) |
-| `report.py` | merge findings → ASO-REPORT.md, ACTION-PLAN.md, aso-report.html, audit-data.json |
+| `metadata_apply.py` | write lint-clean proposals into fastlane or EAS metadata files (with diff, `--dry-run`; rejects invalid locale codes, skips `_` keys) |
+| `report.py` | merge findings → ASO-REPORT.md, ACTION-PLAN.md, aso-report.html, audit-data.json (`--validate-only` to schema-check findings first) |
+| `web_check.py` | marketing site: H1, Smart App Banner, JSON-LD types and ratings, badge links and campaign params, FAQ, AASA / assetlinks status, redirects and content type (static HTML, no JS) |
