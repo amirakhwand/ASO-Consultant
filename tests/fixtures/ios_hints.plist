@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict><key>hints</key><array>
+<dict><key>term</key><string>habit tracker</string><key>priority</key><integer>9200</integer></dict>
+<dict><key>term</key><string>habit tracker free</string><key>priority</key><integer>4100</integer></dict>
+</array></dict></plist>

@@ -1,0 +1,65 @@
+[
+ {
+  "id": "0",
+  "rating": 1,
+  "title": "Crashes every time I",
+  "text": "Crashes every time I open it after the update",
+  "version": "3.2",
+  "author": "u",
+  "date": "2026-12-01"
+ },
+ {
+  "id": "1",
+  "rating": 2,
+  "title": "Too many ads, pop-up",
+  "text": "Too many ads, pop-ups everywhere",
+  "version": "3.2",
+  "author": "u",
+  "date": "2026-12-01"
+ },
+ {
+  "id": "2",
+  "rating": 5,
+  "title": "Love the streaks and",
+  "text": "Love the streaks and widgets, best habit tracker for my morning routine",
+  "version": "3.1",
+  "author": "u",
+  "date": "2026-12-01"
+ },
+ {
+  "id": "3",
+  "rating": 4,
+  "title": "Great habit tracker ",
+  "text": "Great habit tracker but please add dark mode",
+  "version": "3.1",
+  "author": "u",
+  "date": "2026-12-01"
+ },
+ {
+  "id": "4",
+  "rating": 1,
+  "title": "Lost all my data aft",
+  "text": "Lost all my data after sync",
+  "version": "3.2",
+  "author": "u",
+  "date": "2026-12-01"
+ },
+ {
+  "id": "5",
+  "rating": 5,
+  "title": "Simple daily routine",
+  "text": "Simple daily routine planner, the reminders keep me on track",
+  "version": "3.0",
+  "author": "u",
+  "date": "2026-12-01"
+ },
+ {
+  "id": "6",
+  "rating": 3,
+  "title": "Subscription is too ",
+  "text": "Subscription is too expensive",
+  "version": "3.2",
+  "author": "u",
+  "date": "2026-12-01"
+ }
+]
