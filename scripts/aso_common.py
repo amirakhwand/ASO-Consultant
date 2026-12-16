@@ -86,7 +86,49 @@ STOPWORDS = {
     "from", "is", "are", "be", "it", "its", "this", "that", "as", "your", "you", "our", "we",
     "my", "all", "can", "will", "more", "than", "into", "up", "out", "so", "do", "not", "no",
     "any", "each", "every", "via", "per", "&", "-",
+    # pronouns, auxiliaries, question words and review fillers
+    "i", "me", "he", "she", "they", "them", "their", "us", "his", "her", "have", "has", "had",
+    "was", "were", "been", "would", "could", "should", "only", "also", "just", "really", "very",
+    "what", "who", "when", "where", "why", "how", "need", "make", "thing", "one", "get", "use",
+    "start", "watch", "if", "there", "then", "some", "even", "much", "too", "am", "did", "does",
+    "http", "https", "www", "com",
 }
+
+# Store category names are indexed for free on iOS; don't spend keyword bytes on them.
+CATEGORY_WORDS = {
+    "books", "business", "developer", "tools", "education", "entertainment", "finance",
+    "food", "drink", "games", "graphics", "design", "health", "fitness", "lifestyle",
+    "kids", "magazines", "newspapers", "medical", "music", "navigation", "news",
+    "photo", "video", "productivity", "reference", "shopping", "social", "networking",
+    "sports", "travel", "utilities", "weather",
+}
+
+# Locale codes accepted by App Store Connect and Google Play Console.
+IOS_LOCALES = {
+    "ar-SA", "ca", "cs", "da", "de-DE", "el", "en-AU", "en-CA", "en-GB", "en-US", "es-ES",
+    "es-MX", "fi", "fr-CA", "fr-FR", "he", "hi", "hr", "hu", "id", "it", "ja", "ko", "ms",
+    "nl-NL", "no", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk", "sv", "th", "tr", "uk", "vi",
+    "zh-Hans", "zh-Hant", "bn-BD", "gu-IN", "kn-IN", "ml-IN", "mr-IN", "or-IN", "pa-IN",
+    "sl-SI", "ta-IN", "te-IN", "ur-PK",
+}
+PLAY_LOCALES = {
+    "af", "am", "ar", "az-AZ", "be", "bg", "bn-BD", "ca", "cs-CZ", "da-DK", "de-DE", "el-GR",
+    "en-AU", "en-CA", "en-GB", "en-IN", "en-SG", "en-US", "en-ZA", "es-419", "es-ES", "es-US",
+    "et", "eu-ES", "fa", "fa-AE", "fa-AF", "fa-IR", "fi-FI", "fil", "fr-CA", "fr-FR", "gl-ES",
+    "gu", "hi-IN", "hr", "hu-HU", "hy-AM", "id", "is-IS", "it-IT", "iw-IL", "ja-JP", "ka-GE",
+    "kk", "km-KH", "kn-IN", "ko-KR", "ky-KG", "lo-LA", "lt", "lv", "mk-MK", "ml-IN", "mn-MN",
+    "mr-IN", "ms", "ms-MY", "my-MM", "ne-NP", "nl-NL", "no-NO", "pa", "pl-PL", "pt-BR",
+    "pt-PT", "rm", "ro", "ru-RU", "si-LK", "sk", "sl", "sq", "sr", "sv-SE", "sw", "ta-IN",
+    "te-IN", "th", "tr-TR", "uk", "ur", "vi", "zh-CN", "zh-HK", "zh-TW", "zu",
+}
+
+
+def valid_locale(locale: str, platform: str) -> bool:
+    """True if `locale` is a store locale code (also accepts fastlane's 'default')."""
+    if locale in ("default",):
+        return True
+    pool = IOS_LOCALES if platform == "ios" else PLAY_LOCALES
+    return locale in pool or locale.lower() in {l.lower() for l in pool}
 
 USER_AGENT = "claude-aso/1.0 (+https://github.com/claude-aso)"
 
@@ -108,10 +150,27 @@ def byte_len(text: str) -> int:
     return len((text or "").encode("utf-8"))
 
 
+_CONTRACTION_RE = re.compile(r"(?:'s|'t|'re|'ve|'ll|'d|'m|n't|')$")
+
+
 def tokenize(text: str) -> List[str]:
     text = (text or "").lower()
     text = text.replace("’", "'")
-    return [t for t in re.findall(r"[\w][\w'+.-]*[\w+]|[\w]", text, flags=re.UNICODE)]
+    text = re.sub(r"https?://\S+|www\.\S+", " ", text)
+    out = []
+    for t in re.findall(r"[\w][\w'+.-]*[\w+']|[\w]", text, flags=re.UNICODE):
+        if "'" in t:
+            t = _CONTRACTION_RE.sub("", t)
+            if "'" in t or not t:
+                continue
+        out.append(t)
+    return out
+
+
+def fold(text: str) -> str:
+    """Casefold and strip diacritics (Hábitos -> habitos) for cross-locale matching."""
+    nf = unicodedata.normalize("NFKD", text or "")
+    return "".join(c for c in nf if not unicodedata.combining(c)).casefold()
 
 
 _IRREGULAR = {
@@ -287,10 +346,23 @@ def load_fastlane(root: Path, platform: Optional[str] = None, locale: Optional[s
 # ---------------------------------------------------------------------------
 # HTTP
 # ---------------------------------------------------------------------------
+_RATE_LIMITED_HOSTS = ("itunes.apple.com", "apps.apple.com", "search.itunes.apple.com",
+                       "play.google.com")
+
+
 def http_get(url: str, headers: Optional[Dict[str, str]] = None, timeout: int = 20,
-             data: Optional[bytes] = None, retries: int = 2) -> str:
+             data: Optional[bytes] = None, retries: Optional[int] = None) -> str:
+    """GET with retries. Apple/Google answer bursts with 403/429: back off 10/20/40 s.
+
+    Set ASO_BACKOFF_BASE (seconds, default 10) to tune; 404 is never retried.
+    """
     hdrs = {"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.8"}
     hdrs.update(headers or {})
+    host = urllib.parse.urlparse(url).hostname or ""
+    store_host = any(host == h or host.endswith("." + h) for h in _RATE_LIMITED_HOSTS)
+    if retries is None:
+        retries = 3 if store_host else 2
+    base = float(os.environ.get("ASO_BACKOFF_BASE", "10"))
     last: Optional[Exception] = None
     for attempt in range(retries + 1):
         try:
@@ -300,8 +372,18 @@ def http_get(url: str, headers: Optional[Dict[str, str]] = None, timeout: int = 
                 return resp.read().decode(charset, errors="replace")
         except urllib.error.HTTPError as e:  # pragma: no cover - network
             last = e
-            if e.code in (403, 404):
+            if e.code == 404 or attempt == retries:
                 break
+            if e.code in (403, 429):
+                if not store_host:
+                    break
+                wait = base * (2 ** attempt)
+                ra = e.headers.get("Retry-After") if e.headers else None
+                if ra and ra.isdigit():
+                    wait = max(wait, float(ra))
+                sys.stderr.write(f"rate-limited by {host} (HTTP {e.code}), backing off {wait:.0f}s\n")
+                time.sleep(wait)
+                continue
             time.sleep(1.5 * (attempt + 1))
         except Exception as e:  # pragma: no cover - network
             last = e
