@@ -3,28 +3,42 @@
 Localization is the cheapest large ASO lever. Each new locale adds indexable keywords and higher conversion in that market, because people install listings written in their own language.
 
 ## 1. Apple storefront → languages [Official table; indexing claim = Industry]
-Source: developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations. Apple lists **50 localizations** and, for each storefront, a default language plus "additional languages". ASO platforms (AppTweak, MobileAction, aso.dev) report from tests that **a storefront indexes the keyword metadata of its additional languages too**. Apple itself doesn't say this, so treat it as a strong industry claim.
+Source: developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations (checked 2026-12-17; page `Last-Modified: Fri, 11 Dec 2026`; the page itself shows no "last updated" date). Apple lists **50 localizations** and, for each of its **175 storefronts**, a default language plus "additional supported language(s)". ASO platforms (AppTweak, MobileAction, aso.dev) report from tests that **a storefront indexes the keyword metadata of its additional languages too**. Apple itself doesn't say this, so treat it as a strong industry claim.
 
 | Storefront | Default | Additional (cross-localization slots) |
 |---|---|---|
 | United States | English (US) | Arabic, Chinese (Simplified), Chinese (Traditional), French, Korean, Portuguese (Brazil), Russian, **Spanish (Mexico)**, Vietnamese |
 | United Kingdom | English (UK) | none |
 | Canada | English (Canada) | French (Canada) |
-| Australia / New Zealand | English (Australia) | English (UK) |
+| Australia, New Zealand | English (Australia) | English (UK) |
 | Japan | Japanese | English (US) |
-| Germany, France, Italy, Netherlands, Sweden, Brazil, Mexico, Portugal, Korea, China, Taiwan, Hong Kong | local language | English (UK) |
+| Germany, Austria | German | English (UK) |
+| France, Cameroon, Côte d'Ivoire, Gabon | French | English (UK) |
+| Italy, Netherlands, Sweden, Brazil, Portugal, Korea, China mainland, Taiwan | local language | English (UK) |
+| Hong Kong, Macau | Chinese (Traditional) | English (UK) |
 | Spain | Spanish (Spain) | Catalan, English (UK) |
 | Switzerland | German | English (UK), French, Italian |
 | Belgium | English (UK) | Dutch, French |
+| Luxembourg | English (UK) | French, German |
+| Suriname | English (UK) | Dutch |
 | India | English (UK) | Bangla, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Urdu |
+| Pakistan | English (UK) | Urdu |
 | Russia | Russian | English (UK), Ukrainian |
+| Ukraine | English (UK) | Russian, Ukrainian |
 | Türkiye | English (UK) | Turkish |
-| Vietnam | English (UK) | Vietnamese |
-| Arabic storefronts (Saudi Arabia, UAE, Egypt, Kuwait, Qatar, Bahrain, Oman, Jordan, …) | English (UK) | Arabic |
-| Most of Latin America | Spanish (Mexico) | English (UK) |
-| Most other countries | English (UK) | varies |
+| Cyprus | English (UK) | Greek, Turkish |
+| Greece | English (UK) | Greek |
+| Czechia, Denmark, Finland, Hungary, Indonesia, Israel, Malaysia, Norway, Poland, Romania, Slovakia, Slovenia, Thailand, Vietnam | English (UK) | the local language (Czech, Danish, Finnish, Hungarian, Indonesian, Hebrew, Malay, Norwegian, Polish, Romanian, Slovak, Slovenian, Thai, Vietnamese) |
+| Croatia, Bosnia and Herzegovina, Montenegro, Serbia | English (UK) | Croatian |
+| Singapore | English (UK) | Chinese (Simplified) |
+| Saudi Arabia, UAE, Kuwait, Qatar, Bahrain, Oman, Jordan, Iraq, Libya, Yemen | English (UK) | Arabic |
+| Egypt, Algeria, Lebanon, Morocco, Mauritania, Tunisia | English (UK) | Arabic, French |
+| Benin, Burkina Faso, Cambodia, Chad, Congo (DRC), Congo (Rep.), Guinea-Bissau, Guyana, Laos, Madagascar, Mali, Mauritius, Niger, Rwanda, Senegal, Seychelles, Trinidad and Tobago, Vanuatu | English (UK) | French |
+| Mexico, Argentina, Bolivia, Chile, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Honduras, Nicaragua, Panama, Paraguay, Peru, Venezuela | Spanish (Mexico) | English (UK) |
+| Uruguay, Belize | English (UK) | Spanish (Mexico) |
+| All other storefronts (70, e.g. Ireland, South Africa, Nigeria, Philippines, Kazakhstan, Baltic states) | English (UK) | none |
 
-Always re-check the live table. It changes; 11 languages were added in March 2026. The Vietnam and Arabic rows were added in 1.1.0 from industry tables and are **[Unverified]** against Apple's page: check them there (or with `store_fetch.py ios-locales`) before relying on them.
+`aso_common.IOS_STOREFRONT_LANGS` holds the same table for all 175 storefronts. Apple changes it (11 languages were added on 31 March 2026: Bangla, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Slovenian, Tamil, Telugu, Urdu; developer.apple.com/news/?id=97t4mt64), so re-check the page before a big localization plan. [Observed, Dec 2026] The product-page language menu on apps.apple.com is not the same list: it also offers Russian in several Central Asian and Caucasus storefronts and Portuguese (Portugal) in Angola and São Tomé, and omits English (UK) in Australia, New Zealand and China mainland. Plan from Apple's table above; use `store_fetch.py ios-locales` to see what is live.
 
 **Fallbacks [Observed, Dec 2026]:** a storefront whose default language the app doesn't localize shows the closest localization the app has. Spain with no es-ES listing showed the es-MX listing; most storefronts with no matching localization show the app's primary language. So an es-MX listing can be what Spanish users in Spain see: one more reason es-MX must be real Spanish when it is live.
 
@@ -32,7 +46,7 @@ Always re-check the live table. It changes; 11 languages were added in March 202
 
 ### How to use it
 1. **The default locale carries your best keywords** in the name, subtitle and keyword field.
-2. **Overflow keywords** go into the keyword field of an additional locale that your target storefront indexes **and that the app does not already serve as a real listing**. Run `store_fetch.py ios-locales` first and pick from the `is_fallback: true` locales (decision table below). For the US that is typically vi, ar, or ko/ru/zh when neither the UI nor a listing exists in that language; en-GB for most EU and LatAm storefronts. `keywords.py pack --locales N --storefront <cc> --exclude-locales <live locales>` fills up to N fields (N ≤ 1 + the storefront's number of additional locales); overflow fields come back with `locale: null` plus `candidate_locales`, and you choose the slot.
+2. **Overflow keywords** go into the keyword field of an additional locale that your target storefront indexes **and that the app does not already serve as a real listing**. Run `store_fetch.py ios-locales` first and pick from the `is_fallback: true` locales (decision table below). For the US that is typically vi, ar, or ko/ru/zh when neither the UI nor a listing exists in that language; en-GB for the EU storefronts whose default is the local language (DE, AT, FR, IT, NL, SE, PT, ES, CH) and for the Spanish-default LatAm storefronts; in most other EU storefronts (PL, CZ, DK, FI, HU, RO, SK, SI, GR, HR) en-GB is the default and the local language is the additional slot. `keywords.py pack --locales N --storefront <cc> --exclude-locales <live locales>` fills up to N fields (N ≤ 1 + the storefront's number of additional locales); overflow fields come back with `locale: null` plus `candidate_locales`, and you choose the slot.
 3. **Words don't combine across locales.** A phrase only ranks if all of its words are in the same locale's name, subtitle and keyword field. Put complete phrases or word pairs into the overflow locale.
 4. **Name and subtitle in an additional locale are visible** to people whose device uses that language. Keep them sensible: a translated or alternate brand plus keyword. Never use gibberish keyword lists there.
 5. **Don't sabotage real markets.** es-MX is also the default for Mexico and most of LatAm (and the fallback in Spain). If es-MX is live, or you sell there, es-MX must be real, good Spanish with native keywords only. Use a slot for overflow only where you don't target that language's home market and the app has no listing in it.

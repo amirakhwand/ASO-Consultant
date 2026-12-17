@@ -59,7 +59,7 @@
 - Paid campaigns: match ad creative to the page.
 - Seasons: New Year, back-to-school, holidays, big sports events.
 - Play: churned-user listing → "What's new since you left".
-- Customize at least screenshots 1–2. Measure conversion, retention and proceeds per page. Apple: traffic referred to a CPP converted on average **2.5 percentage points** higher than default product pages, a **156%** relative lift over their **1.6%** average (developer.apple.com/app-store/custom-product-pages; referral and paid traffic, not search) [Official, per docs/research 2026-12; not re-fetched for 1.1.0]. The 1.6% is a referral-traffic baseline: don't compare it with search or page-view conversion benchmarks.
+- Customize at least screenshots 1–2. Measure conversion, retention and proceeds per page. Apple: "Developers see a 2.5 percentage point increase on average when referring people to a custom product page. This is a 156% increase compared to the 1.6% average conversion rate on default product pages." That is **2.5 percentage points** over a **1.6%** default-page average, a **156%** relative lift; all three numbers are Apple's own [Official, https://developer.apple.com/app-store/custom-product-pages/, verified 2026-12-17]. Apple gives no date, time window, sample or traffic mix (it doesn't separate Apple Ads, links and search), so treat it as a directional average, not a benchmark for search or page-view conversion.
 
 ## 3. LiveOps
 ### Apple In-App Events

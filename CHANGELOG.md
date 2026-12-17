@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.2.0 (2026-12-17)
+Verified the remaining storefront and custom product page (CPP) data against Apple's pages, added installs for OpenAI Codex CLI and Google Gemini CLI, and rewrote the README.
+
+**Data verification**
+- `aso_common.IOS_STOREFRONT_LANGS` now covers all 175 App Store storefronts, taken from Apple's "App Store localizations" page (App Store Connect Help, Last-Modified 2026-12-11; 50 localizations). Every row was compared with Apple's table: 0 differences.
+- Corrections: Egypt adds French (`en-GB`, `ar`, `fr-FR`); Uruguay defaults to English (UK) with Spanish (Mexico) as the additional language, as does Belize. The Vietnam and Arabic-only rows, formerly `[Unverified]`, match Apple's table.
+- Norwegian: apps.apple.com uses `nb`; `web_to_asc_locale` maps it to the App Store Connect locale `no`.
+- All 175 storefront IDs in `APPLE_STOREFRONTS` checked against Apple's store server (`meta.storefront` echoes the country for a valid ID and falls back to the US for an invalid one); all were already correct.
+- `references/localization.md` §1: full table instead of the `[Unverified]` rows; corrected the overflow note (in PL, CZ, DK, FI, HU, RO, SK, SI, GR and HR, English (UK) is the default and the local language is the additional slot); the differences of the live apps.apple.com language menus are noted as observed, not official.
+- CPP: Apple's 2.5-percentage-point / 156% / 1.6% sentence is now quoted verbatim in all three references and `docs/research`, without our earlier "referral and paid traffic, not search" reading (Apple gives no period or traffic mix). The 70-page limit, keyword assignment "from your latest approved app version", the five-first-time-downloads analytics threshold and the WWDC26 per-keyword tailored asset are labeled [Official] with URLs; "keyword-field terms only" stays [Industry]. CBS Sports (20%) and State of Survival (33% conversion, 14% cost per install, shown without a sign by Apple) are restated as Apple prints them.
+- CPP keyword search placement is dated Oct 29, 2025 (Apple news), not July 2025 (third-party reports).
+- New `tests/test_data_verification.py` locks in the storefront IDs, the language table and its agreement with `localization.md`.
+
+**Multi-platform install**
+- `install.sh --target claude|codex|gemini|all` (default `claude`, as before) and a matching `uninstall.sh`. Each target copies the skills and the shared `scripts/`, `references/`, `examples/` and `agents/` into the `aso` skill folder and replaces `${CLAUDE_PLUGIN_ROOT}` with that absolute path.
+- Codex CLI: skills in `~/.agents/skills` (`CODEX_SKILLS_DIR`), specialists as agent role files `~/.codex/agents/aso-*.toml` (`CODEX_HOME`) with `name`, `description` and `developer_instructions`.
+- Gemini CLI: skills in `~/.gemini/skills`, specialists in `~/.gemini/agents` without the Claude-only `tools:` line, and a `/aso` command (`GEMINI_CLI_HOME`). New `gemini-extension.json` and `GEMINI.md` for `gemini extensions install`; the extension gives you the skills but not the subagents.
+- New `tests/test_install.py` installs into temporary homes for each target, runs an installed script, and checks re-install and uninstall.
+
+**README**
+- Rewritten for people installing on Claude Code, Codex CLI or Gemini CLI: compatibility table, a quick start per platform with one command per code block, usage per platform (plugin installs namespace commands as `/claude-aso:aso ...`), skill and agent tables, data, privacy, scoring and standalone tools.
+
 ## 1.1.0 (2026-12-16)
 Fixes from an end-to-end test on two real apps (an iOS store-only audit and an Android repo audit).
 

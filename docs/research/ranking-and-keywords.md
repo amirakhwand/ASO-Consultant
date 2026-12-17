@@ -23,7 +23,7 @@ Compiled 2026-12-16 for an open-source ASO skill.
 7. **Keyword strategy for new apps:** start with relevant long-tail, low-difficulty keywords you can realistically reach the top 10 for, then move toward head terms as downloads build. [Consensus]
 8. **Measure in 2–4 week windows.** Change one group of fields at a time. iOS changes go out with a new app version. Play listing changes go live in hours but rankings take 3–21 days to settle. [Consensus]
 9. **Never use competitor or trademarked names in metadata** (Apple 2.3.7 / 4.1, Play metadata policy), keyword stuffing, fake or incentivized reviews, or incentivized installs. [Official]
-10. **2025–2026 changes:** custom product pages can rank organically for assigned keywords (from July 2025). LLM-generated App Store tags exist (iOS 26). Apple Search Ads was renamed Apple Ads (April 2025). Screenshot-caption OCR indexing is contested and unconfirmed by Apple.
+10. **2025–2026 changes:** custom product pages with assigned keywords can appear in search results (since Oct 29, 2025 per Apple news; third parties report July 2025). LLM-generated App Store tags exist (iOS 26). Apple Search Ads was renamed Apple Ads (April 2025). Screenshot-caption OCR indexing is contested and unconfirmed by Apple.
 
 ---
 
@@ -41,7 +41,7 @@ Compiled 2026-12-16 for an open-source ASO skill.
 | Secondary category | — | Yes, per Apple's wording | Official | Same page |
 | In-app purchase display names (promoted IAPs) | Name 30 / description 45 | Name yes (mostly exact or partial match); IAP description no | Consensus (vendor tests) | IAP cards can show in search under the app. https://asodesk.com/blog/do-in-app-purchases-affect-aso-for-app-store/ ; https://appfollow.io/blog/advanced-app-store-optimization-how-to-use-in-app-purchases-to-gain-more-app-visibility ; https://asomobile.net/en/blog/in-app-purchases-as-an-aso-tool-monetization-visibility-and-app-growth/ |
 | In-App Events (name + short description) | Name 30 / short desc 50 | Event cards appear in search; event metadata decides where | Official (appear in search) / Single-source (keyword-level indexing) | "In-App Events appear in App Store … search results." Up to 15 approved and 10 published at once. Not discoverable after the event ends. https://developer.apple.com/app-store/in-app-events ; https://www.apptweak.com/en/aso-blog/what-are-in-app-events-how-do-they-impact-aso |
-| Custom product pages (CPP) | up to 70 CPPs | Since July 2025 a CPP can show in organic search for keywords you assign. The keywords must already be in your keyword field | Official (feature) / Consensus (details) | https://developer.apple.com/app-store/custom-product-pages ; https://www.mobileaction.co/blog/custom-product-pages-meet-organic-search/ ; https://adapty.io/blog/custom-product-pages-app-store ; https://www.apptweak.com/en/aso-blog/guide-to-custom-product-pages-cpp |
+| Custom product pages (CPP) | up to 70 CPPs | Since Oct 29, 2025 (Apple news; third parties report July 2025) a CPP can show in organic search for keywords you assign. The keywords must already be in your keyword field | Official (feature) / Consensus (details) | https://developer.apple.com/app-store/custom-product-pages ; https://www.mobileaction.co/blog/custom-product-pages-meet-organic-search/ ; https://adapty.io/blog/custom-product-pages-app-store ; https://www.apptweak.com/en/aso-blog/guide-to-custom-product-pages-cpp |
 | Description | 4,000 | **No** | Official (not listed) / Consensus | Apple's text-relevance list leaves it out. Appfigures' CEO (June 2025): "fairly certain descriptions are not being indexed." https://x.com/arielmichaeli/status/1933614317045493848 |
 | Promotional text | 170 | **No** | Official | "Promotional text doesn't affect your app's search ranking." https://developer.apple.com/app-store/product-page |
 | Screenshot captions (OCR) | — | **Contested** (see 1.2) | Single-source / Contested | — |
@@ -87,7 +87,7 @@ Compiled 2026-12-16 for an open-source ASO skill.
 ### 1.6 Multi-locale cross-indexing (secondary localizations)
 
 - Apple's official per-storefront table (App Store Connect Help → Reference → App Store localizations) lists each country's default localization and its "additional" localizations: https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/ **[Official]**. Apple added 11 new languages on March 31, 2026, bringing the total to 50 localizations. India now has English (UK) as default plus Bangla, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, and Urdu (12 in total). https://asoworld.com/en/blog/app-store-now-supports-11-new-languages-aso-localization-guide/ ; https://www.businessworld.in/article/apple-app-store-adds-10-indian-languages-in-massive-update-600616
-- **Most-cited third-party table:** AppTweak's "App Store Localization: Primary and Secondary Languages", built from fake-keyword tests. https://www.apptweak.com/en/aso-blog/how-to-benefit-from-cross-localization-on-the-app-store . Its US row: **English (US) + Spanish (Mexico), Russian, Chinese (Simplified), Arabic, French, Portuguese (Brazil), Chinese (Traditional), Vietnamese, Korean.** asoagency says Apple lists 10 localizations for the US. **[Consensus that it is 10; exact list best checked against Apple's table]**
+- **Most-cited third-party table:** AppTweak's "App Store Localization: Primary and Secondary Languages", built from fake-keyword tests. https://www.apptweak.com/en/aso-blog/how-to-benefit-from-cross-localization-on-the-app-store . Its US row: **English (US) + Spanish (Mexico), Russian, Chinese (Simplified), Arabic, French, Portuguese (Brazil), Chinese (Traditional), Vietnamese, Korean.** asoagency says Apple lists 10 localizations for the US. **[Official: Apple's table lists English (US) plus these 9 additional languages, verified 2026-12-17 at https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations]**
 - Other commonly cited rows (AppTweak / MobileAction / aso.dev):
   - UK: English (UK) (+ English (Australia) per AppTweak; asoagency disputes this and says Apple lists none)
   - Canada: English (Canada) + French (Canada)
@@ -163,7 +163,7 @@ Google's consumer and developer help describes ranking in terms of relevance to 
 | **Google Ads App Campaigns → Play organic** | Play | Same indirect velocity logic | Consensus (indirect) |
 | **Brand search volume** | Both | Off-store marketing (PR, social, web) creates branded searches, which bring high-converting installs and velocity. Brand terms are usually the biggest organic search source. | Consensus |
 | **Backlinks / web presence** | Play | Indirect through Google web search App Packs and installs | Single-source |
-| **CPP organic results** | iOS | Since July 2025, CPPs tailored to a keyword can lift conversion for that keyword, which in turn feeds behavioural relevance | Official (feature) / Consensus (effect) |
+| **CPP organic results** | iOS | Since Oct 29, 2025 (Apple news; third parties report July 2025), CPPs tailored to a keyword can lift conversion for that keyword, which in turn feeds behavioural relevance | Official (feature) / Consensus (effect) |
 
 ---
 
@@ -274,7 +274,7 @@ Google's consumer and developer help describes ranking in terms of relevance to 
 - "Google Play title can be 50 characters." It has been 30 since 2021. [Outdated]
 - "Keyword density of X% guarantees ranking on Play." This is a vendor heuristic, not anything Google has published. [Single-source heuristic]
 - Hard download-to-chart thresholds from 2013 and 2019. [Outdated]
-- "Up to 35 CPPs." It is now 70, and CPPs can rank organically since July 2025. [Outdated]
+- "Up to 35 CPPs." It is now 70, and with assigned keywords CPPs can appear in search results since Oct 29, 2025 (Apple news; third parties report July 2025). [Outdated]
 - "Apple Search Ads". The product has been called "Apple Ads" since April 14, 2025. Popularity is shown 1–5 in the Apple Ads UI and 5–100 in tools.
 - In-app events: "max 5 published". Apple's current page says 10 published and 15 approved. [Outdated]
 

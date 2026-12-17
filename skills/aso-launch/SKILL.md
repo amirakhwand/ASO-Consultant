@@ -6,7 +6,7 @@ argument-hint: "<repo or app idea>"
 license: MIT
 metadata:
   author: claude-aso contributors
-  version: "1.1.0"
+  version: "1.2.0"
   category: marketing
 ---
 

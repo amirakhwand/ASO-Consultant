@@ -421,7 +421,9 @@ def env_flag(name: str) -> bool:
 # Apple storefronts (appended by the "fetch" group; used by store_fetch.py)
 # ---------------------------------------------------------------------------
 # ISO 3166 alpha-2 -> App Store storefront id (X-Apple-Store-Front header).
-# Best-effort copy of Apple's public storefront list; verify unusual countries.
+# All 175 entries checked 2026-12-17 against Apple's store server (MZStore search with
+# X-Apple-Store-Front: <id>,29 returns meta.storefront {cc, id}); the country set matches
+# the 175 rows of Apple's "App Store localizations" table (App Store Connect Help).
 APPLE_STOREFRONTS = {
     "ae": "143481", "af": "143610", "ag": "143540", "ai": "143538", "al": "143575", "am": "143524",
     "ao": "143564", "ar": "143505", "at": "143445", "au": "143460", "az": "143568", "ba": "143612",
@@ -456,24 +458,45 @@ APPLE_STOREFRONTS = {
 }
 
 # Storefront -> [default page language, additional languages], as apps.apple.com `?l=` codes.
-# Mirrors the table in references/localization.md (Apple's "App Store localizations" page).
+# Mirrors the table in references/localization.md §1, which is Apple's "App Store localizations"
+# page (all 175 storefronts; checked 2026-12-17 against the page last modified 2026-12-11).
 _LATAM = ["es-MX", "en-GB"]
 IOS_STOREFRONT_LANGS = {
     "us": ["en-US", "ar", "zh-Hans-CN", "zh-Hant-TW", "fr-FR", "ko-KR", "pt-BR", "ru-RU", "es-MX", "vi"],
     "gb": ["en-GB"], "ca": ["en-CA", "fr-CA"], "au": ["en-AU", "en-GB"], "nz": ["en-AU", "en-GB"],
-    "jp": ["ja", "en-US"], "de": ["de-DE", "en-GB"], "fr": ["fr-FR", "en-GB"], "it": ["it", "en-GB"],
-    "nl": ["nl-NL", "en-GB"], "se": ["sv", "en-GB"], "br": ["pt-BR", "en-GB"], "mx": ["es-MX", "en-GB"],
+    "jp": ["ja", "en-US"], "de": ["de-DE", "en-GB"], "at": ["de-DE", "en-GB"], "fr": ["fr-FR", "en-GB"],
+    "it": ["it", "en-GB"], "nl": ["nl-NL", "en-GB"], "se": ["sv", "en-GB"], "br": ["pt-BR", "en-GB"],
     "pt": ["pt-PT", "en-GB"], "kr": ["ko", "en-GB"], "cn": ["zh-Hans-CN", "en-GB"],
-    "tw": ["zh-Hant-TW", "en-GB"], "hk": ["zh-Hant-HK", "en-GB"], "es": ["es-ES", "ca", "en-GB"],
-    "ch": ["de-DE", "en-GB", "fr-FR", "it"], "be": ["en-GB", "nl-NL", "fr-FR"],
+    "tw": ["zh-Hant-TW", "en-GB"], "hk": ["zh-Hant-HK", "en-GB"], "mo": ["zh-Hant-HK", "en-GB"],
+    "es": ["es-ES", "ca", "en-GB"], "ch": ["de-DE", "en-GB", "fr-FR", "it"],
+    "be": ["en-GB", "nl-NL", "fr-FR"], "lu": ["en-GB", "fr-FR", "de-DE"], "sr": ["en-GB", "nl-NL"],
     "in": ["en-GB", "bn", "gu", "hi", "kn", "ml", "mr", "or", "pa", "ta", "te", "ur"],
-    "ru": ["ru", "en-GB", "uk"], "tr": ["en-GB", "tr"],
-    **{cc: list(_LATAM) for cc in ("ar", "bo", "cl", "co", "cr", "do", "ec", "gt", "hn", "ni", "pa",
-                                    "pe", "py", "sv", "uy", "ve")},
-    # [Unverified] rows (references/localization.md §1): check with `store_fetch.py ios-locales` first.
-    "vn": ["en-GB", "vi"],
-    **{cc: ["en-GB", "ar"] for cc in ("sa", "ae", "eg", "kw", "qa", "bh", "om", "jo")},
+    "pk": ["en-GB", "ur"], "ru": ["ru", "en-GB", "uk"], "ua": ["en-GB", "ru", "uk"],
+    "tr": ["en-GB", "tr"], "cy": ["en-GB", "el", "tr"], "gr": ["en-GB", "el"], "cz": ["en-GB", "cs"],
+    "dk": ["en-GB", "da"], "fi": ["en-GB", "fi"], "hu": ["en-GB", "hu"], "id": ["en-GB", "id"],
+    "il": ["en-GB", "he"], "my": ["en-GB", "ms"], "no": ["en-GB", "nb"], "pl": ["en-GB", "pl"],
+    "ro": ["en-GB", "ro"], "si": ["en-GB", "sl"], "sk": ["en-GB", "sk"], "th": ["en-GB", "th"],
+    "sg": ["en-GB", "zh-Hans-CN"], "vn": ["en-GB", "vi"], "bz": ["en-GB", "es-MX"], "uy": ["en-GB", "es-MX"],
+    **{cc: list(_LATAM) for cc in ("mx", "ar", "bo", "cl", "co", "cr", "do", "ec", "gt", "hn", "ni", "pa",
+                                    "pe", "py", "sv", "ve")},
+    **{cc: ["fr-FR", "en-GB"] for cc in ("ci", "cm", "ga")},
+    **{cc: ["en-GB", "hr"] for cc in ("hr", "ba", "me", "rs")},
+    **{cc: ["en-GB", "ar"] for cc in ("sa", "ae", "kw", "qa", "bh", "om", "jo", "iq", "ly", "ye")},
+    **{cc: ["en-GB", "ar", "fr-FR"] for cc in ("eg", "dz", "lb", "ma", "mr", "tn")},
+    **{cc: ["en-GB", "fr-FR"] for cc in ("bf", "bj", "cd", "cg", "gw", "gy", "kh", "la", "mg", "ml", "mu",
+                                         "ne", "rw", "sc", "sn", "td", "tt", "vu")},
+    # Storefronts where Apple lists English (U.K.) and no additional language.
+    **{cc: ["en-GB"] for cc in ("af", "ag", "ai", "al", "am", "ao", "az", "bb", "bg", "bm", "bn", "bs",
+                                "bt", "bw", "by", "cv", "dm", "ee", "fj", "fm", "gd", "ge", "gh", "gm",
+                                "ie", "is", "jm", "ke", "kg", "kn", "ky", "kz", "lc", "lk", "lr", "lt",
+                                "lv", "md", "mk", "mm", "mn", "ms", "mt", "mv", "mw", "mz", "na", "ng",
+                                "np", "nr", "pg", "ph", "pw", "sb", "sl", "st", "sz", "tc", "tj", "tm",
+                                "to", "tz", "ug", "uz", "vc", "vg", "xk", "za", "zm", "zw")},
 }
+
+
+# apps.apple.com codes that differ from the App Store Connect locale code.
+_WEB_LANG_ALIASES = {"nb": "no"}
 
 
 def web_to_asc_locale(lang: Optional[str]) -> Optional[str]:
@@ -481,7 +504,7 @@ def web_to_asc_locale(lang: Optional[str]) -> Optional[str]:
     if not lang:
         return None
     by_lower = {l.lower(): l for l in IOS_LOCALES}
-    low = lang.lower()
+    low = _WEB_LANG_ALIASES.get(lang.lower(), lang.lower())
     if low in by_lower:
         return by_lower[low]
     parts = low.split("-")

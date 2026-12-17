@@ -107,13 +107,13 @@ Changes "may take up to 24 hours" to appear after release.
 
 ## 5. Custom Product Pages & PPO [Official]
 - **CPP:**
-  - **Up to 70 per app** (raised from 35 on Oct 29, 2025).
+  - **Up to 70 per app** (doubled from 35 on Oct 29, 2025) [Official, https://developer.apple.com/news/?id=gf6mgrs6 ; https://developer.apple.com/help/app-store-connect/create-custom-product-pages/configure-multiple-product-page-versions, verified 2026-12-17].
   - Each varies screenshots, previews, promotional text **and keywords**, per localization. Each has a unique URL (`?ppid=`).
-  - **Assign keywords from your latest approved version's keyword field**, so the CPP replaces the default page for those searches. Each keyword combination must belong to only one page. The page is searchable only once it's approved and visible.
+  - **Assign keywords from your latest approved app version**, so the CPP replaces the default page for those searches. Each keyword combination must belong to only one page. The page is searchable only once it's approved and visible [Official, https://developer.apple.com/help/app-store-connect/create-custom-product-pages/configure-multiple-product-page-versions, verified 2026-12-17]. Third parties report that only keyword-field terms (not title or subtitle terms) can be assigned [Industry].
   - Deep links per CPP (iOS 18+). Usable in Apple Ads (search results, Today, Search tab), `SKOverlay` and `SKStoreProductViewController`.
-  - Analytics per page (impressions, downloads, conversion, retention, proceeds) once a page has ≥5 first-time downloads.
-  - Apple: traffic referred to a CPP converted on average **2.5 percentage points** higher than default product pages, a **156%** relative lift over their **1.6%** average (developer.apple.com/app-store/custom-product-pages; referral and paid traffic, not search) [Official, per docs/research 2026-12; not re-fetched for 1.1.0]. The 1.6% is a referral-traffic baseline: don't compare it with search or page-view conversion benchmarks.
-  - CPPs can show a tailored creative asset per search keyword (iOS 27).
+  - Analytics per page (impressions, downloads, conversion, retention, proceeds) once a page has ≥5 first-time downloads [Official, https://developer.apple.com/help/app-store-connect/create-custom-product-pages/configure-multiple-product-page-versions, verified 2026-12-17].
+  - Apple: "Developers see a 2.5 percentage point increase on average when referring people to a custom product page. This is a 156% increase compared to the 1.6% average conversion rate on default product pages." That is **2.5 percentage points** over a **1.6%** default-page average, a **156%** relative lift; all three numbers are Apple's own [Official, https://developer.apple.com/app-store/custom-product-pages/, verified 2026-12-17]. Apple gives no date, time window, sample or traffic mix (it doesn't separate Apple Ads, links and search), so treat it as a directional average, not a benchmark for search or page-view conversion.
+  - CPPs can "show a tailored asset for different search keywords" (creative assets, iOS/iPadOS 27) [Official, https://developer.apple.com/videos/play/wwdc2026/205/, verified 2026-12-17].
 - **PPO (product page optimization):**
   - Up to **3 treatments**, up to **90 days**, one test at a time.
   - Tests only the **icon, screenshots and previews**.

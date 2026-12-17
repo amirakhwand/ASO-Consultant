@@ -26,7 +26,7 @@ Last verified: 2026-12-16. Labels: **[Official]** Apple or Google, **[Consensus]
 | Full description | **not indexed** | indexed (long tail, semantic) | Official |
 | Developer name, category | indexed, low weight | indexed, low weight | Official |
 | Promoted IAP names, in-app events (iOS) | appear in search | n/a | Official / Consensus |
-| Custom product pages with assigned keywords | rank organically since July 2025 | keyword CSLs change what users see, not rank | Official |
+| Custom product pages with assigned keywords | can appear in search results instead of the default page (announced Oct 29, 2025, https://developer.apple.com/news/?id=gf6mgrs6, verified 2026-12-17; industry reports date it from July 2025) | keyword CSLs change what users see, not rank | Official |
 | Download volume & velocity | high | high | Official / Consensus |
 | Conversion for the query (tap-through, install) | high (behavioral relevance) | high | Official (Apple paper) / Consensus |
 | Rating average, volume, recency | yes | yes (recency-weighted display) | Official |
@@ -125,6 +125,6 @@ Last verified: 2026-12-16. Labels: **[Official]** Apple or Google, **[Consensus]
 - "Screenshot captions are a confirmed ranking factor": unconfirmed.
 - "Play title is 50 characters": it's been 30 since 2021.
 - "Apple Search Ads gives new apps an automatic organic boost": outdated. Ads only help indirectly, through velocity.
-- "Up to 35 CPPs": now 70, and they can rank organically.
+- "Up to 35 CPPs": now 70 (Oct 29, 2025), and with assigned keywords they can appear in search results.
 - "Max 5 in-app events": now 10 published, 15 approved.
 - "X% keyword density guarantees ranking": a vendor heuristic, not anything Google has published.

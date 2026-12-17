@@ -6,7 +6,7 @@ argument-hint: "<target> [ios|android] [locale]"
 license: MIT
 metadata:
   author: claude-aso contributors
-  version: "1.1.0"
+  version: "1.2.0"
   category: marketing
 ---
 

@@ -42,15 +42,15 @@ As a result, **none of the public store endpoints in section 6 were live-tested 
   - Appfigures (2025) claimed Apple extracts screenshot caption text and treats it like keyword metadata: https://appfigures.com/resources/guides/app-store-algorithm-update-2025
   - Apple has made no statement. Vendors treat captions as a secondary signal.
   - **Skill guidance:** write captions as readable, keyword-relevant benefit statements (no stuffing). This is low risk and also helps conversion.
-- **Custom product pages (CPPs) in organic search (2025) [P].**
+- **Custom product pages (CPPs) in search results (announced Oct 29, 2025) [P].**
   - Up to **70** CPPs per app.
   - Each CPP can vary screenshots, app previews, and promotional text per localization.
   - You can **assign keywords** so the CPP replaces the default page for those searches. Each keyword combination must be unique to one page. The CPP must be approved and visible before it is searchable.
   - CPPs can also appear in editorial stories.
   - **Deep links per CPP**: iOS/iPadOS 18 and later. The link only changes the "Open" button destination.
-  - Apple reports conversion is on average **+2.5 percentage points** over default pages (1.6% baseline).
+  - Apple: "Developers see a 2.5 percentage point increase on average when referring people to a custom product page. This is a 156% increase compared to the 1.6% average conversion rate on default product pages." [Official, https://developer.apple.com/app-store/custom-product-pages/, verified 2026-12-17]
   - Sources: https://developer.apple.com/app-store/custom-product-pages/ and https://developer.apple.com/help/app-store-connect/create-custom-product-pages/configure-multiple-product-page-versions
-  - [R] Third-party reports say only keywords from your keyword field (not the title or subtitle) can be assigned. Organic eligibility started around July 2025.
+  - [R] Third-party reports say only keywords from your keyword field (not the title or subtitle) can be assigned. Some third parties date the rollout to July 2025; Apple's announcement is dated Oct 29, 2025 (https://developer.apple.com/news/?id=gf6mgrs6).
 - **Apple Ads Platform API: official search popularity data (Aug 2026) [P] + [R].**
   - Endpoint: `POST /v1/insights/apps/search-term-popularity/query`
   - Filters: `countryOrRegion`, `genre` (15 genres: BUSINESS, EDUCATION, ENTERTAINMENT, FINANCE, FOOD_DRINK, GAMES, HEALTH_FITNESS, LIFESTYLE, NEW_PUBLICATION, PHOTO_VIDEO, PRODUCTIVITY_UTILITIES, SHOPPING, SOCIAL_NETWORKING, SPORTS, TRAVEL), `searchTerm` (EQUALS / IN / CONTAINS / STARTS_WITH), `rankInGenre`, `searchPopularityInGenre`, `searchPopularity1to100`, `searchPopularity1to5`.

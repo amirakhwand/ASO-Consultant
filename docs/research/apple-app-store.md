@@ -144,8 +144,14 @@ https://developer.apple.com/app-store/categories/
 | India | English (U.K.) | Bangla, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Urdu |
 | Russia | Russian | English (U.K.), Ukrainian |
 | Türkiye | English (U.K.) | Turkish |
-| Most Latin American countries | Spanish (Mexico) | English (U.K.) |
-| Most other countries | English (U.K.) | varies |
+| Mexico + 15 Latin American storefronts (not Uruguay or Belize) | Spanish (Mexico) | English (U.K.) |
+| Uruguay, Belize | English (U.K.) | Spanish (Mexico) |
+| Vietnam | English (U.K.) | Vietnamese |
+| Saudi Arabia, UAE, Kuwait, Qatar, Bahrain, Oman, Jordan, Iraq, Libya, Yemen | English (U.K.) | Arabic |
+| Egypt, Algeria, Lebanon, Morocco, Mauritania, Tunisia | English (U.K.) | Arabic, French |
+| Most other countries | English (U.K.) | varies (full 175-row table: references/localization.md §1) |
+
+All rows above verified 2026-12-17 against the source page (Last-Modified 2026-12-11).
 
 - The displayed language depends on the App Store language for the location, device language settings, the languages you added, and your primary language. (same source)
 - Apple: localize "description, keywords, app previews, and screenshots ... for each of the markets" and "translate the app name and tailor keywords to each market." (https://developer.apple.com/app-store/product-page/)
@@ -225,7 +231,7 @@ https://developer.apple.com/design/human-interface-guidelines/app-icons (change 
 - **Deep links** per CPP (universal link or custom URL), iOS/iPadOS 18+; must be approved; avoid URL shorteners.
 - Apple Ads supports CPPs on Today tab, Search tab and search results; "ad variations for search results based on different custom product pages."
 - Analytics: impressions, downloads, conversion, retention, proceeds per paying user per CPP; available after ≥5 first-time downloads.
-- Apple stat: CPP referrals average **+2.5 pp** conversion (a 156% lift over the **1.6%** average default-page conversion). (https://developer.apple.com/app-store/custom-product-pages/)
+- Apple stat (verbatim): "Developers see a 2.5 percentage point increase on average when referring people to a custom product page. This is a 156% increase compared to the 1.6% average conversion rate on default product pages." No date, period, sample or traffic mix is given. [Official, https://developer.apple.com/app-store/custom-product-pages/, verified 2026-12-17]
 - Ad networks: `customProductPageIdentifier` with `SKOverlay`; `SKStoreProductParameterCustomProductPageIdentifier` with `SKStoreProductViewController`.
 
 ### CPP (Observed / industry)
