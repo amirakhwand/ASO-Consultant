@@ -65,16 +65,16 @@ See [`references/scoring-rubric.md`](references/scoring-rubric.md).
 
 **As a Claude Code plugin:**
 ```
-/plugin marketplace add <your-github-user>/claude-aso
+/plugin marketplace add amirakhwand/ASO-Consultant
 /plugin install claude-aso@claude-aso
 ```
 
 **Manual install** (copies to `~/.claude/skills` and `~/.claude/agents`):
 ```bash
-git clone https://github.com/<your-github-user>/claude-aso.git
+git clone https://github.com/amirakhwand/ASO-Consultant.git
 ```
 ```bash
-cd claude-aso && ./install.sh
+cd ASO-Consultant && ./install.sh
 ```
 Uninstall with `./uninstall.sh`. Requires Python 3.8+. Network access to `itunes.apple.com`, `apps.apple.com` and `play.google.com` is needed for live store data, and to the image CDNs (`is1-ssl.mzstatic.com` … `is5-ssl.mzstatic.com`, `play-lh.googleusercontent.com`) for viewing icons and screenshots. The audit runs a network preflight and records blocked hosts instead of guessing. Without network access, the skill works from your repo files and console exports. Apple rate-limits bursts (HTTP 403/429); the scripts back off automatically (10/20/40 s; set `ASO_BACKOFF_BASE` to change the base).
 

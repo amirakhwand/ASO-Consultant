@@ -130,7 +130,7 @@ def valid_locale(locale: str, platform: str) -> bool:
     pool = IOS_LOCALES if platform == "ios" else PLAY_LOCALES
     return locale in pool or locale.lower() in {l.lower() for l in pool}
 
-USER_AGENT = "claude-aso/1.0 (+https://github.com/claude-aso)"
+USER_AGENT = "claude-aso/1.1"
 
 EMOJI_RE = re.compile(
     "[\U0001F000-\U0001FAFF\U00002600-\U000027BF\U0001F1E6-\U0001F1FF\u2B50\u2B06\u2194-\u21AA\u2705\u274C\u2728]"
