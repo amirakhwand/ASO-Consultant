@@ -1,4 +1,4 @@
-# claude-aso
+# CLAUDE-ASO
 
 **App Store Optimization for the iOS App Store and Google Play, as an agent skill for Claude Code, OpenAI Codex CLI and Google Gemini CLI.**
 
