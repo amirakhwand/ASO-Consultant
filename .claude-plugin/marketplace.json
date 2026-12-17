@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-aso",
+  "owner": { "name": "claude-aso contributors" },
+  "metadata": { "description": "App Store Optimization plugin for Claude Code: audits, keyword research, metadata rewrites, creative briefs, review prompts and repo fixes for iOS and Google Play." },
+  "plugins": [
+    {
+      "name": "claude-aso",
+      "source": "./",
+      "description": "App Store Optimization for iOS and Google Play with parallel specialist subagents and in-repo fixes.",
+      "category": "marketing",
+      "keywords": ["aso", "app-store", "google-play", "mobile", "marketing"]
+    }
+  ]
+}
